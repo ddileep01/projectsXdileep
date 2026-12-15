@@ -1,22 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Telugu, Instrument_Sans, Newsreader } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 
-const sans = Instrument_Sans({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"], axes: ["opsz"] });
-const telugu = Anek_Telugu({ variable: "--font-telugu", subsets: ["latin", "telugu"] });
+const body = Inter({ variable: "--font-body", subsets: ["latin"] });
+const display = Inter_Tight({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700"] });
 
 export const metadata: Metadata = {
-  title: "Dileep — Build, predict, animate",
-  description:
-    "Dileep, Hyderabad. Full stack development, data science and motion graphics: FXBazaar, InsureXpress, wearable health risk prediction, the horror short Mithra, and travel and food vlogs.",
+  title: "Dileep",
+  description: "Dileep, Hyderabad. Full stack developer, data scientist and filmmaker.",
 };
 
-export const viewport: Viewport = { themeColor: "#0d0f0e" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${telugu.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body>{children}</body>
     </html>
   );

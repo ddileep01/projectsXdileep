@@ -1,21 +1,29 @@
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Build from "@/components/Build";
-import Predict from "@/components/Predict";
-import Animate from "@/components/Animate";
-import Vlogs from "@/components/Vlogs";
-import Contact from "@/components/Contact";
+import Reel from "@/components/Reel";
+import Statement from "@/components/Statement";
+import Gallery from "@/components/Gallery";
+import Features from "@/components/Features";
+import Code from "@/components/Code";
+import Work from "@/components/Work";
+import Faq from "@/components/Faq";
+import Closing from "@/components/Closing";
 
 export default function Home() {
   return (
-    <>
-      <Hero />
+    <div className="site">
+      <Header />
       <main>
-        <Build />
-        <Predict />
-        <Animate />
-        <Vlogs />
-        <Contact />
+        <Hero />
+        <Reel />
+        <Statement />
+        <Gallery />
+        <Features />
+        <Code />
+        <Work />
+        <Faq />
       </main>
-    </>
+      <Closing />
+    </div>
   );
 }
