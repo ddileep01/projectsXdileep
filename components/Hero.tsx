@@ -1,113 +1,195 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { WordSpans } from "./Words";
+
+type Pt = [number, number];
+
+/** Spreads n points evenly along a polyline. */
+function poly(p: Pt[], n: number): Pt[] {
+  const seg: number[] = [];
+  let total = 0;
+  for (let i = 1; i < p.length; i++) {
+    const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+    seg.push(l);
+    total += l;
+  }
+  return Array.from({ length: n }, (_, k) => {
+    let d = (k / n) * total;
+    let i = 0;
+    while (i < seg.length - 1 && d > seg[i]) d -= seg[i++];
+    const t = d / seg[i];
+    return [p[i][0] + (p[i + 1][0] - p[i][0]) * t, p[i][1] + (p[i + 1][1] - p[i][1]) * t];
+  });
+}
+
+const sigmoid = (x: number) => 70 - 140 / (1 + Math.exp(-x / 26));
+
+// Shape A: an app window with a sidebar, a card and two text lines.
+const APP: Pt[] = [
+  ...poly([[-130, -90], [130, -90], [130, 90], [-130, 90], [-130, -90]], 190),
+  ...poly([[-130, -62], [130, -62]], 56),
+  ...poly([[-62, -62], [-62, 90]], 34),
+  ...poly([[-38, -36], [108, -36], [108, 16], [-38, 16], [-38, -36]], 84),
+  ...poly([[-38, 40], [78, 40]], 30),
+  ...poly([[-38, 64], [38, 64]], 26),
+];
+
+// Shape B: axes, a fitted curve and a scatter of samples around it.
+const CHART: Pt[] = [...poly([[-130, -90], [-130, 90], [130, 90]], 120)];
+for (let i = 0; i < 120; i++) {
+  const x = -118 + i * 1.98;
+  CHART.push([x, sigmoid(x)]);
+}
+for (let i = 0; i < 180; i++) {
+  const x = -116 + ((i * 67) % 180) * 1.3;
+  CHART.push([x, Math.min(82, Math.max(-88, sigmoid(x) + Math.sin(i * 12.9) * 34))]);
+}
+
+// Shape C: a play button.
+const PLAY: Pt[] = [
+  ...Array.from({ length: 260 }, (_, i): Pt => [Math.cos((i / 260) * 6.2832) * 92, Math.sin((i / 260) * 6.2832) * 92]),
+  ...poly([[-26, -44], [48, 0], [-26, 44], [-26, -44]], 160),
+];
+
+const SHAPES = [APP, CHART, PLAY];
+const MODES = [
+  { tab: "Build", head: "I build the product.", sub: "Product design and full stack code" },
+  { tab: "Predict", head: "I teach it to predict.", sub: "Data science and engineering" },
+  { tab: "Animate", head: "I make it move.", sub: "Motion graphics and film" },
+];
+const LINKS = ["Build", "Predict", "Animate", "Vlogs", "Contact"];
+
 export default function Hero() {
+  const [cur, setCur] = useState(0);
+  const [hold, setHold] = useState(false);
+  const curRef = useRef(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    curRef.current = cur;
+  }, [cur]);
+
+  // Canvas: dots ease toward the active shape and push away from the pointer.
+  useEffect(() => {
+    const cv = canvasRef.current!;
+    const cx = cv.getContext("2d")!;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dots = APP.map((_, i) => ({ x: Math.sin(i * 7.3) * 170, y: Math.cos(i * 3.1) * 120 }));
+    let W = 0, H = 0, k = 1, mx = 1e4, my = 1e4, vis = true, raf = 0;
+
+    const draw = () => {
+      cx.clearRect(0, 0, W, H);
+      cx.fillStyle = "#f4f4f0";
+      for (const d of dots) {
+        cx.beginPath();
+        cx.arc(W / 2 + d.x * k, H / 2 + d.y * k, Math.max(1.5, k * 1.25), 0, 7);
+        cx.fill();
+      }
+    };
+    const size = () => {
+      const r = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth;
+      H = cv.clientHeight;
+      cv.width = W * r;
+      cv.height = H * r;
+      cx.setTransform(r, 0, 0, r, 0, 0);
+      k = Math.min(W / 275, H / 200);
+      draw();
+    };
+    const step = () => {
+      const target = SHAPES[curRef.current];
+      dots.forEach((d, j) => {
+        let [x, y] = target[j];
+        if (still) {
+          d.x = x;
+          d.y = y;
+          return;
+        }
+        const dx = x - mx, dy = y - my, q = Math.hypot(dx, dy);
+        if (q < 34) {
+          const f = (34 - q) / (q || 1);
+          x += dx * f;
+          y += dy * f;
+        }
+        const e = 0.05 + (j % 7) * 0.012;
+        d.x += (x - d.x) * e;
+        d.y += (y - d.y) * e;
+      });
+      draw();
+    };
+    const loop = () => {
+      if (vis) step();
+      raf = requestAnimationFrame(loop);
+    };
+
+    const ro = new ResizeObserver(size);
+    ro.observe(cv);
+    const io = new IntersectionObserver(([e]) => (vis = e.isIntersecting));
+    io.observe(cv);
+    cv.onpointermove = (e) => {
+      const r = cv.getBoundingClientRect();
+      mx = (e.clientX - r.left - W / 2) / k;
+      my = (e.clientY - r.top - H / 2) / k;
+    };
+    cv.onpointerleave = () => (mx = my = 1e4);
+    loop();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, []);
+
+  // Cycle through the three modes until the visitor picks one.
+  useEffect(() => {
+    if (hold || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setCur((c) => (c + 1) % 3), 4200);
+    return () => clearInterval(t);
+  }, [hold]);
+
+  const mode = MODES[cur];
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6">
-      {/* Subtle grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(var(--text-primary) 1px, transparent 1px),
-                            linear-gradient(90deg, var(--text-primary) 1px, transparent 1px)`,
-          backgroundSize: "80px 80px",
-        }}
-      />
-
-      {/* Glow orb */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse, rgba(79, 142, 247, 0.06) 0%, transparent 70%)",
-          filter: "blur(40px)",
-        }}
-      />
-
-      <div className="max-w-6xl w-full mx-auto text-center relative z-10">
-        {/* Status badge */}
-        <div className="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-10 animate-in">
-          <span
-            className="w-1.5 h-1.5 rounded-full"
-            style={{ background: "#10b981" }}
-          />
-          <span
-            className="text-xs tracking-widest uppercase"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            Available for work
-          </span>
-        </div>
-
-        {/* Name */}
-        <h1
-          className="text-6xl md:text-8xl lg:text-9xl font-light tracking-tight mb-6 animate-in delay-100"
-          style={{ color: "var(--text-primary)" }}
-        >
-          Projects X Dileep
+    <header id="top">
+      <nav>
+        <b>Dileep</b>
+        <span>
+          {LINKS.map((l) => (
+            <a key={l} href={`#${l.toLowerCase()}`}>
+              {l}
+            </a>
+          ))}
+        </span>
+      </nav>
+      <div className="hero">
+        <h1 key={cur} className="go">
+          <WordSpans text={mode.head} />
         </h1>
-
-        {/* Title */}
-        <div
-          className="flex items-center justify-center gap-3 mb-8 animate-in delay-200"
-        >
-          <span
-            className="h-px w-12"
-            style={{ background: "var(--text-muted)" }}
-          />
-          <p
-            className="text-sm md:text-base tracking-[0.3em] uppercase font-light"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            Engineer · Designer · Creator
-          </p>
-          <span
-            className="h-px w-12"
-            style={{ background: "var(--text-muted)" }}
-          />
-        </div>
-
-        {/* Tagline */}
-        <p
-          className="max-w-xl mx-auto text-base md:text-lg font-light leading-relaxed mb-12 animate-in delay-300"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          Full-stack engineer, data scientist, and creative designer — I love to
-          code and design products.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex items-center justify-center gap-4 animate-in delay-400">
-          <a
-            href="#projects"
-            className="btn-primary px-6 py-3 rounded-sm text-sm tracking-widest uppercase"
-          >
-            View Work
-          </a>
-          <a
-            href="#contact"
-            className="btn-ghost px-6 py-3 rounded-sm text-sm tracking-widest uppercase"
-          >
-            Get in Touch
-          </a>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-in delay-500">
-          <span
-            className="text-xs tracking-widest uppercase"
-            style={{ color: "var(--text-muted)" }}
-          >
-            Scroll
-          </span>
-          <div
-            className="w-px h-12"
-            style={{
-              background:
-                "linear-gradient(180deg, var(--text-muted), transparent)",
-            }}
-          />
-        </div>
+        <canvas
+          ref={canvasRef}
+          id="cv"
+          role="img"
+          aria-label="Dots that rearrange into an app window, a data chart and a play button"
+        />
       </div>
-    </section>
+      <div className="tabs">
+        {MODES.map((m, i) => (
+          <button
+            key={m.tab}
+            className={i === cur ? "on" : undefined}
+            aria-pressed={i === cur}
+            onClick={() => {
+              setHold(true);
+              setCur(i);
+            }}
+          >
+            {m.tab}
+          </button>
+        ))}
+        <p>{mode.sub}</p>
+      </div>
+    </header>
   );
 }
