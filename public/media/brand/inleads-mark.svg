@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Inleads">
+  <rect width="40" height="40" rx="10" fill="#FFFFFF"/>
+  <path d="M17.2 10.2v19.6L29.6 20z" fill="#8F4EC7" stroke="#8F4EC7" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M10.4 10.2v19.6L22.8 20z" fill="#A7E000" stroke="#A7E000" stroke-width="3.4" stroke-linejoin="round"/>
+</svg>

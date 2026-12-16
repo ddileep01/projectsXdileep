@@ -28,7 +28,7 @@ export const hero = {
   poster: "", // e.g. "/media/hero-poster.jpg"
   /** Small pill above the title that points people to FXBazaar. */
   badge: { label: "FXBazaar · Video invites, ready in 24 hours", href: FXBAZAAR_HREF },
-  headline: "Love to code and design products. Lost in creative space.",
+  headline: "Love to code and design products🤞 lost in creative space.",
   primary: "Say hello",
   secondary: "Watch the reel",
   stats: [
@@ -79,13 +79,52 @@ export const clips = {
   ],
 };
 
+/**
+ * A small side note about the college studio. Logos live in public/media/brand/.
+ */
+export const origin = {
+  eyebrow: "A side story",
+  title: "In college, I ran a studio. It paid for my first bike.",
+  body: "DIGIQOL Studio Works was a 360° multimedia agency I started during my bachelor's: graphic design, photography and short films, with a team of 17 that I led. It still runs today, as PixelBoost Media.",
+  facts: ["17-person team", "Design · Photo · Film", "First bike, self-funded"],
+  then: { label: "Then", name: "DIGIQOL Studio Works", logo: "/media/brand/digiqol-studio-works.png", width: 449, height: 179 },
+  now: { label: "Now", name: "PixelBoost Media", logo: "/media/brand/pixelboost-media.png", width: 230, height: 242 },
+};
+
+/** The products I work on in my full-time job. Kept short: a mention, not a case study. */
+export const dayJob = {
+  eyebrow: "The day job",
+  title: "What I build from 9 to 6",
+  intro: "Since I joined, I've worked full stack on two products, from the screens people click to the APIs behind them.",
+  items: [
+    {
+      name: "Inleads",
+      kind: "Sales & lead management",
+      body: "A lightweight CRM for startups. Leads from WhatsApp, Facebook, LinkedIn and web forms land in one inbox, with pipelines, funnel analytics, automations and an AI copilot.",
+      href: "https://www.inleads.ai/",
+      logo: "/media/brand/inleads-mark.svg",
+      accent: "#8f4ec7",
+    },
+    {
+      name: "InsureXpress",
+      kind: "Insurance automation",
+      body: "An intelligent insurance broking platform that automates the whole journey, from the first lead and quote to policies, premiums and claims.",
+      href: "https://insurexpress-webapp.vercel.app/",
+      logo: "/media/brand/insurexpress-mark.svg",
+      accent: "#2dd4bf",
+    },
+  ],
+  role: "Full stack",
+  visit: "Visit",
+};
+
 export const features = {
   title: "Same curiosity, different canvases",
   items: [
     {
       title: "Build",
       body: "Full stack products, from the first wireframe to the final deploy. The day job, and still my favourite puzzle.",
-      link: { label: "See the work log", href: "#code" },
+      link: { label: "See what I build", href: "#day-job" },
     },
     {
       title: "Predict",
@@ -152,6 +191,10 @@ export const faq = {
     {
       q: "What are kahani.mp4 and Daily Crave?",
       a: "My weekend notebooks. kahani.mp4 is travel told in frames; Daily Crave is Hyderabad, one plate at a time.",
+    },
+    {
+      q: "Is it true a college studio paid for your bike?",
+      a: "Yes. DIGIQOL Studio Works, the multimedia agency I ran with a team of 17 during my bachelor's. Design, photography and short films for real clients. It lives on today as PixelBoost Media.",
     },
     {
       q: "Do you shoot for brands?",

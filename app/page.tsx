@@ -3,7 +3,9 @@ import Hero from "@/components/Hero";
 import Reel from "@/components/Reel";
 import Statement from "@/components/Statement";
 import Clips from "@/components/Clips";
+import Origin from "@/components/Origin";
 import Features from "@/components/Features";
+import DayJob from "@/components/DayJob";
 import Code from "@/components/Code";
 import Work from "@/components/Work";
 import Faq from "@/components/Faq";
@@ -19,7 +21,9 @@ export default function Home() {
         <Statement />
         <Clips />
         <Features />
+        <DayJob />
         <Code />
+        <Origin />
         <Work />
         <Faq />
       </main>
