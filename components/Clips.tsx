@@ -67,7 +67,7 @@ export default function Clips() {
   while (pass.length < MIN_TILES) pass.push(...items);
 
   return (
-    <div className={`clips ${open ? "paused" : ""}`}>
+    <div id="clips" className={`clips ${open ? "paused" : ""}`}>
       <div className="marquee last">
         <div className="track" style={{ animationDuration: `${pass.length * 9}s` }}>
           {[...pass, ...pass].map((c, i) => {

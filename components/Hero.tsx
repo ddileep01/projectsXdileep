@@ -1,11 +1,8 @@
-import { BlurWords, Counter, Reveal } from "./motion";
-import { CONTACT_HREF, hero } from "@/lib/content";
-import { getGitHubStats } from "@/lib/github";
+import Link from "next/link";
+import { BlurWords, Reveal } from "./motion";
+import { hero } from "@/lib/content";
 
-export default async function Hero() {
-  const gh = await getGitHubStats();
-  const stats = hero.stats.map((s) => ("live" in s && s.live === "github" && gh ? { ...s, value: String(gh.total) } : s));
-
+export default function Hero() {
   return (
     <section id="top" className="hero">
       {hero.video ? (
@@ -37,30 +34,37 @@ export default async function Hero() {
           </a>
         </Reveal>
         <BlurWords as="h1" text={hero.headline} className="display xl" now delay={0.2} />
+        <Reveal now delay={0.6}>
+          <p className="hero-tagline">{hero.tagline}</p>
+          <ul className="hero-roles" aria-label="What I do">
+            {hero.roles.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </Reveal>
         <Reveal now delay={0.9} className="hero-ctas">
-          <a className="btn lg" href={CONTACT_HREF}>
-            {hero.primary}
+          <a className="btn lg" href={hero.primary.href}>
+            {hero.primary.label}
           </a>
-          <a className="btn lg glass" href="#reel">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
-            </svg>
-            {hero.secondary}
+          <a className="btn lg glass" href={hero.secondary.href}>
+            {hero.secondary.label}
           </a>
         </Reveal>
       </div>
 
-      <Reveal now delay={1.2} className="hero-stats">
-        <dl>
-          {stats.map((s, i) => (
-            <div key={s.label}>
-              <dd>
-                <Counter value={s.value} delay={1.3 + i * 0.1} />
-              </dd>
-              <dt>{s.label}</dt>
-            </div>
+      <Reveal now delay={1.2} className="hero-now">
+        <ul aria-label="Right now">
+          {hero.now.map((n) => (
+            <li key={n.label}>
+              <Link href={n.href}>
+                <span className="k">{n.label}</span>
+                <span className="v">
+                  {n.value} <span className="arrow" aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </dl>
+        </ul>
       </Reveal>
     </section>
   );
