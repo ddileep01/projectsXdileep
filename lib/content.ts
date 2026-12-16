@@ -2,135 +2,172 @@
  * Every word on the site, section by section, in page order.
  * Media paths point into /public — drop files in public/media/ and set the path.
  * Leave a media path "" to show a placeholder.
+ *
+ * Voice: show, don't list. The page reads like a week in Dileep's life —
+ * code by day, data in the evenings, a camera on weekends, and FXBazaar
+ * running alongside it all.
  */
 
 export const CONTACT_HREF = "mailto:dileep18052001@gmail.com";
+export const FXBAZAAR_HREF = "https://fx-bazaar.vercel.app/";
+export const FXBAZAAR_IG = "https://www.instagram.com/fx_bazaar/";
 
 export const nav = {
   logo: "projectsxdileep",
   links: [
     { label: "The reel", href: "#reel" },
-    { label: "Code", href: "#code" },
-    { label: "Work", href: "#work" },
+    { label: "Crafts", href: "#crafts" },
+    { label: "FXBazaar", href: "#work" },
     { label: "FAQ", href: "#faq" },
   ],
-  cta: "Contact",
+  cta: "Say hello",
 };
 
 export const hero = {
   video: "/media/hero.mp4", // kahani.mp4 Bengaluru mini vlog
   poster: "", // e.g. "/media/hero-poster.jpg"
-  headline: "Love to code and design products.",
-  // headline: "Love to code, design meaningful products, and get lost in the endless possibilities of creative spaces.",
-  primary: "Start a project",
+  /** Small pill above the title that points people to FXBazaar. */
+  badge: { label: "FXBazaar · Video invites, ready in 24 hours", href: FXBAZAAR_HREF },
+  headline: "Love to code and design products. Lost in creative space.",
+  primary: "Say hello",
   secondary: "Watch the reel",
   stats: [
     // "github" pulls the live yearly total from GitHub; value is the fallback if GitHub is unreachable.
-    { value: "599", label: "GitHub contributions", live: "github" },
-    { value: "4", label: "Instagram pages" },
-    { value: "1", label: "Film screened" },
+    { value: "599", label: "Contributions this year", live: "github" },
+    { value: "4", label: "Pages I shoot for" },
+    { value: "1", label: "Film on the big screen" },
   ],
 };
 
 export const reel = {
-  eyebrow: "The reel",
-  title: "Everything I make, in one minute.",
-  intro: "Apps, models, invites and films. Tap a line to jump to it.",
+  eyebrow: "A minute of my year",
+  title: "One person. Many screens.",
+  intro: "Tap a line to step into that part of my week.",
   video: "/media/reel.mp4", // vertical 9:16
   poster: "",
   /** `at` is the second in the reel each line jumps to. */
   lines: [
-    { text: "Web apps, designed and coded end to end.", at: 0 },
-    { text: "Models that read health data from a wearable.", at: 8 },
-    { text: "Wedding invites that families actually share.", at: 16 },
-    { text: "A horror short, screened in Hyderabad.", at: 24 },
-    { text: "Food and travel reels from the weekend.", at: 32 },
-    { text: "All of it from one person, start to finish.", at: 40 },
+    { text: "Pull requests before breakfast.", at: 0 },
+    { text: "Models that learn from a heartbeat.", at: 8 },
+    { text: "Invites the whole family forwards.", at: 16 },
+    { text: "A horror short, on a real cinema screen.", at: 24 },
+    { text: "Train windows and long roads for kahani.mp4.", at: 32 },
+    { text: "One more plate for Daily Crave.", at: 40 },
   ],
   caption: "The reel",
-  sub: "A minute of everything I've made this year.",
+  sub: "Shot, cut and coded by the same pair of hands.",
 };
 
 export const statement = {
-  title: "Every idea deserves someone who will build it, measure it and film it.",
-  body: "I'm Dileep, a full stack developer, data scientist and filmmaker in Hyderabad. By day I build software with a product team. After hours I run FXBazaar, my video-invitation business, and make reels for four Instagram pages. This paragraph is a placeholder until we write the real one together.",
+  title: "I never picked one craft. I just kept documenting all of them.",
+  body: "Weekdays, I write the code behind products that real teams depend on. Evenings, I go looking for patterns in data, a habit I sharpened during my master's in data science and engineering at BITS Pilani. Weekends belong to the camera: a train window for kahani.mp4, a plate of something spicy for Daily Crave, a horror short with friends. And somewhere in between, a small studio called FXBazaar turns other people's big days into little films.",
 };
 
-/** Two scrolling rows of photos. `src` "" shows a placeholder tile. */
-export const gallery = {
-  top: [
-    { src: "", alt: "FXBazaar wedding invite" },
-    { src: "", alt: "InsureXpress dashboard" },
-    { src: "", alt: "On set for Mithra" },
-    { src: "", alt: "Daily Crave food shoot" },
-    { src: "", alt: "kahani.mp4 train window" },
-    { src: "", alt: "Model drift chart" },
-    { src: "", alt: "Birthday invite" },
-    { src: "", alt: "Editing late at night" },
-  ],
-  bottom: [
-    { src: "", alt: "Dosa at Daily Crave" },
-    { src: "", alt: "Mithra screening" },
-    { src: "", alt: "Half saree invite" },
-    { src: "", alt: "Code on screen" },
-    { src: "", alt: "Travel montage still" },
-    { src: "", alt: "House warming invite" },
-    { src: "", alt: "Coffee and laptop" },
-    { src: "", alt: "Hyderabad at night" },
+/**
+ * A scrolling row of 4:3 clips. They loop silently; tapping one opens the full video with sound.
+ * Files live in public/media/clips: the .mp4 plus a .jpg poster frame (shown while loading).
+ * `position` is the focal point when a 16:9 clip is cropped to 4:3 (CSS object-position).
+ */
+export const clips = {
+  hint: "Tap any clip to watch it with sound",
+  items: [
+    { src: "/media/clips/pulse-a1c.mp4", poster: "/media/clips/pulse-a1c.jpg", title: "PulseA1c", note: "Glycaemic risk from a wristbeat" },
+    { src: "/media/clips/built.mp4", poster: "/media/clips/built.jpg", title: "Built", note: "Kinetic type" },
+    { src: "/media/clips/app-showcase.mp4", poster: "/media/clips/app-showcase.jpg", title: "App UI", note: "Screens in motion", position: "62% 50%" },
+    { src: "/media/clips/none.mp4", poster: "/media/clips/none.jpg", title: "None", note: "Kinetic type" },
+    { src: "/media/clips/portfolio-site.mp4", poster: "/media/clips/portfolio-site.jpg", title: "Portfolio", note: "Launch film" },
   ],
 };
 
 export const features = {
-  title: "What I can make for you",
+  title: "Same curiosity, different canvases",
   items: [
-    { title: "Build", body: "Websites and web apps, designed and coded end to end." },
-    { title: "Predict", body: "Models and dashboards that turn your data into decisions." },
-    { title: "Animate", body: "Video invites, reels and films that people share." },
+    {
+      title: "Build",
+      body: "Full stack products, from the first wireframe to the final deploy. The day job, and still my favourite puzzle.",
+      link: { label: "See the work log", href: "#code" },
+    },
+    {
+      title: "Predict",
+      body: "Data science and engineering, sharpened through a master's at BITS Pilani. Models that notice what people miss.",
+      link: { label: "Talk data with me", href: CONTACT_HREF },
+    },
+    {
+      title: "Design",
+      body: "Interfaces, motion graphics and the small details that make a screen feel alive.",
+      link: { label: "Watch it move", href: "#reel" },
+    },
+    {
+      title: "Capture",
+      body: "Travel, food and faces through a lens. The hobby that became kahani.mp4 and Daily Crave.",
+      link: { label: "Follow kahani.mp4", href: "https://www.instagram.com/kahani.mp4/" },
+    },
   ],
 };
 
 /** Live GitHub widget. The numbers come from GitHub; only these words are yours to edit. */
 export const code = {
-  eyebrow: "Proof of work",
-  title: "Discipline you can check.",
-  intro: "Every square is a day of real work on GitHub. Pulled live and refreshed every few hours, never a screenshot.",
-  foot: "Hover or tap any day to see what I shipped.",
+  eyebrow: "The quiet part",
+  title: "Showing up, week after week.",
+  intro: "Behind every reel and every launch there's a habit. This is it, pulled live from GitHub.",
+  foot: "Hover or tap any day to see it.",
   cta: "See my GitHub",
 };
 
 export const work = {
   image: "/media/fxbazaar-banner.svg",
   imageAlt: "FXBazaar banner: a phone playing a wedding video invite, with birthday and festival cards and a WhatsApp delivery message",
-  eyebrow: "Featured work",
-  title: ["FXBazaar.", "Video invitations."],
-  body: "My own e-invitation business. Families pick a template, send their names and dates, and get a finished video invite ready to share on WhatsApp. I designed and coded the site, and I make every template and edit.",
+  eyebrow: "The studio I run on the side",
+  title: ["FXBazaar.", "Invites people replay."],
+  body: "Every wedding, birthday and festival deserves an entrance. FXBazaar turns your names and dates into a short film the whole family forwards: designed, animated and delivered on WhatsApp within a day. You only pay once you love it.",
   facts: [
-    { label: "Role", value: "Founder" },
-    { label: "Made", value: "Site, templates and every edit" },
-    { label: "For", value: "Weddings, birthdays, family events" },
+    { label: "Ready in", value: "24 hours" },
+    { label: "Starts at", value: "₹499" },
+    { label: "You pay", value: "Only after you approve" },
+    { label: "Made by", value: "Me, from template to final cut" },
   ],
-  cta: { label: "Visit FXBazaar", href: "https://fx-bazaar.vercel.app/" },
+  cta: { label: "Order your invite", href: FXBAZAAR_HREF },
+  secondary: { label: "See recent invites on Instagram", href: FXBAZAAR_IG },
 };
 
 export const faq = {
-  title: "FAQ",
+  title: "Things people ask me",
   items: [
-    { q: "What do you do?", a: "I design and build web apps, train data science models, and make videos, from wedding invites to short films." },
-    { q: "How do we start a project?", a: "Send me an email with what you have in mind. I'll reply with questions, a plan and a quote." },
-    { q: "Do you work with clients outside Hyderabad?", a: "Yes. Most of my work happens online, wherever you are." },
-    { q: "How long does a project take?", a: "It depends on the size. A landing page can take days; an app or a film takes weeks." },
-    { q: "Can I order a video invite?", a: "Yes, through FXBazaar. Pick a template and send your details." },
-    { q: "Can you make reels for my brand?", a: "Yes. I shoot and edit food, travel and brand reels." },
+    {
+      q: "So, are you a developer or a filmmaker?",
+      a: "Both, and a data person too. Software keeps me sharp; the camera keeps me curious. My best ideas usually come from moving between the two.",
+    },
+    {
+      q: "Where did the data science come from?",
+      a: "A master's in data science and engineering at BITS Pilani. My dissertation looked at spotting chronic disease risk early, from wearable oxygen and blood pressure readings.",
+    },
+    {
+      q: "Can you build something for me?",
+      a: "Yes. Web apps, dashboards and models, designed and built end to end. Write to me with what you have in mind.",
+    },
+    {
+      q: "Who makes the FXBazaar invites?",
+      a: "I do, along with every template behind them. Pick a design on FXBazaar, share your details on WhatsApp, and your film arrives within a day.",
+    },
+    {
+      q: "What are kahani.mp4 and Daily Crave?",
+      a: "My weekend notebooks. kahani.mp4 is travel told in frames; Daily Crave is Hyderabad, one plate at a time.",
+    },
+    {
+      q: "Do you shoot for brands?",
+      a: "When the story fits. Food, travel and product reels, shot and edited by me.",
+    },
   ],
 };
 
 export const closing = {
-  title: ["Have something in mind?", "Let's make it."],
+  title: ["Building something?", "Celebrating something?"],
   cta: "Start a project",
+  secondary: { label: "Order an invite", href: FXBAZAAR_HREF },
 };
 
 export const footer = {
-  left: "© 2026 Dileep",
+  left: "© 2026 Dileep · Hyderabad",
   middle: { label: "@projects_dileep", href: "https://www.instagram.com/projects_dileep/" },
   right: { label: "GitHub", href: "https://github.com/ddileep01" },
 };

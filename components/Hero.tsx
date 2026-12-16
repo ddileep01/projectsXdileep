@@ -29,6 +29,13 @@ export default async function Hero() {
       <div className="hero-vignette" aria-hidden="true" />
 
       <div className="hero-inner">
+        <Reveal now delay={0.05}>
+          <a className="hero-badge" href={hero.badge.href}>
+            <span className="dot" aria-hidden="true" />
+            {hero.badge.label}
+            <span aria-hidden="true">→</span>
+          </a>
+        </Reveal>
         <BlurWords as="h1" text={hero.headline} className="display xl" now delay={0.2} />
         <Reveal now delay={0.9} className="hero-ctas">
           <a className="btn lg" href={CONTACT_HREF}>

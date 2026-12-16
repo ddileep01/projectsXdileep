@@ -7,7 +7,8 @@ const display = Inter_Tight({ variable: "--font-display", subsets: ["latin"], we
 
 export const metadata: Metadata = {
   title: "Dileep",
-  description: "Dileep, Hyderabad. Full stack developer, data scientist and filmmaker.",
+  description:
+    "Code by day, frames by night. Dileep builds software, works with data, designs and films in Hyderabad, and runs FXBazaar, a video-invitation studio.",
 };
 
 export const viewport: Viewport = { themeColor: "#000000" };

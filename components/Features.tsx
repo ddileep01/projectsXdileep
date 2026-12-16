@@ -3,7 +3,7 @@ import { features } from "@/lib/content";
 
 export default function Features() {
   return (
-    <section className="section features">
+    <section id="crafts" className="section features">
       <Reveal>
         <h2 className="display sm center">{features.title}</h2>
         <div className="feature-grid">
@@ -12,6 +12,9 @@ export default function Features() {
               <p className="num">{String(i + 1).padStart(2, "0")}</p>
               <h3>{f.title}</h3>
               <p className="muted">{f.body}</p>
+              <a className="feature-link" href={f.link.href}>
+                {f.link.label} <span aria-hidden="true">→</span>
+              </a>
             </Reveal>
           ))}
         </div>

@@ -14,9 +14,14 @@ export default async function Closing() {
             <br />
             {closing.title[1]}
           </h2>
-          <a className="btn lg" href={CONTACT_HREF}>
-            {closing.cta}
-          </a>
+          <div className="closing-ctas">
+            <a className="btn lg" href={CONTACT_HREF}>
+              {closing.cta}
+            </a>
+            <a className="btn lg glass" href={closing.secondary.href}>
+              {closing.secondary.label}
+            </a>
+          </div>
         </Reveal>
       </section>
       <footer className="footer">

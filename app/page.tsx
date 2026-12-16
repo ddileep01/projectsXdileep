@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Reel from "@/components/Reel";
 import Statement from "@/components/Statement";
-import Gallery from "@/components/Gallery";
+import Clips from "@/components/Clips";
 import Features from "@/components/Features";
 import Code from "@/components/Code";
 import Work from "@/components/Work";
@@ -17,7 +17,7 @@ export default function Home() {
         <Hero />
         <Reel />
         <Statement />
-        <Gallery />
+        <Clips />
         <Features />
         <Code />
         <Work />

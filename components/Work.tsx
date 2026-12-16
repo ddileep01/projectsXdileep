@@ -42,7 +42,10 @@ export default function Work() {
               ))}
             </dl>
             <a className="btn lg block" href={work.cta.href}>
-              {work.cta.label}
+              {work.cta.label} <span aria-hidden="true">→</span>
+            </a>
+            <a className="sublink" href={work.secondary.href}>
+              {work.secondary.label}
             </a>
           </div>
         </div>
